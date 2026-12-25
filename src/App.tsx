@@ -10,6 +10,7 @@ import { AccountSection } from './components/AccountSection';
 import { ShareSection } from './components/ShareSection';
 import { BgmPlayer } from './components/BgmPlayer';
 import { ContactModal } from './components/ContactModal';
+import { ConfettiOverlay } from './components/ConfettiOverlay';
 
 export default function App() {
   const [contactOpen, setContactOpen] = useState(false);
@@ -49,6 +50,7 @@ export default function App() {
 
   return (
     <div className="app-frame">
+      <ConfettiOverlay />
       <BgmPlayer />
 
       <main>
