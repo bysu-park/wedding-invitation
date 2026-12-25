@@ -80,7 +80,7 @@ export interface WeddingData {
 export const WEDDING_DATA: WeddingData = {
   meta: {
     title: '박병수 ♥ 강보현 결혼식에 초대합니다',
-    description: '2026년 6월 6일 토요일 오후 5시 · 더베뉴지서울 2층 베뉴지홀',
+    description: '2027년 6월 5일 토요일 오전 11시 · 파티오벨라',
     ogImage: '',
     kakaoJsKey: '',
   },
@@ -91,10 +91,10 @@ export const WEDDING_DATA: WeddingData = {
   },
 
   date: {
-    year: 2026,
+    year: 2027,
     month: 6,
-    day: 6,
-    hour: 17,
+    day: 5,
+    hour: 11,
     minute: 0,
   },
 
@@ -103,8 +103,8 @@ export const WEDDING_DATA: WeddingData = {
     firstName: '병수',
     relation: '차남',
     phone: '010-0000-0001',
-    father: { name: '김관범', isDeceased: false, phone: '010-0000-0002' },
-    mother: { name: '김은경', isDeceased: false, phone: '010-0000-0003' },
+    father: { name: '박해식', isDeceased: false, phone: '010-0000-0002' },
+    mother: { name: '이옥란', isDeceased: false, phone: '010-0000-0003' },
   },
 
   bride: {
@@ -112,8 +112,8 @@ export const WEDDING_DATA: WeddingData = {
     firstName: '보현',
     relation: '장녀',
     phone: '010-0000-0004',
-    father: { name: '김성회', isDeceased: false, phone: '010-0000-0005' },
-    mother: { name: '김혜선', isDeceased: false, phone: '010-0000-0006' },
+    father: { name: '강명준', isDeceased: false, phone: '010-0000-0005' },
+    mother: { name: '조은영', isDeceased: false, phone: '010-0000-0006' },
   },
 
   greeting: {
@@ -126,26 +126,22 @@ export const WEDDING_DATA: WeddingData = {
   },
 
   venue: {
-    name: '더베뉴지서울',
-    hall: '2층 베뉴지홀',
-    address: '서울 강서구 강서로 388',
-    searchKeyword: '더베뉴지서울',
+    name: '파티오벨라',
+    hall: '',
+    address: '경기도 안양시 동안구 시민대로 159번길 25',
+    searchKeyword: '파티오벨라',
     transport: [
       {
         title: '지하철',
-        text: '5호선 발산역 3번 출구 도보 약 2분',
+        text: '4호선 범계역 7번 출구 도보 약 3분\n(평화공원 바로 옆 단독 건물)',
       },
       {
         title: '버스',
-        text: '발산역·우장산힐스테이트 정류장 하차\n간선 601, 605, 654 / 지선 6630, 6632, 6642',
+        text: '범계역·안양시청 정류장 하차 후 도보 이동',
       },
       {
         title: '주차 안내',
-        text: '웨딩홀 건물 지하 주차장 이용 (하객 2시간 무료 주차)',
-      },
-      {
-        title: '셔틀버스',
-        text: '예식 1시간 전부터 발산역 3번 출구 앞 수시 운행',
+        text: '건물 지상·지하 주차장 이용 가능 (하객 2시간 무료 주차)',
       },
     ],
   },
@@ -164,18 +160,6 @@ export const WEDDING_DATA: WeddingData = {
         number: '110-123-456789',
         kakaoPayUrl: 'https://qr.kakaopay.com/',
       },
-      {
-        role: '신랑 아버지',
-        holder: '김관범',
-        bank: '국민은행',
-        number: '110-234-567890',
-      },
-      {
-        role: '신랑 어머니',
-        holder: '김은경',
-        bank: '우리은행',
-        number: '1002-345-678901',
-      },
     ],
     bride: [
       {
@@ -184,18 +168,6 @@ export const WEDDING_DATA: WeddingData = {
         bank: '농협은행',
         number: '356-1234-5678-90',
         kakaoPayUrl: 'https://qr.kakaopay.com/',
-      },
-      {
-        role: '신부 아버지',
-        holder: '김성회',
-        bank: '농협은행',
-        number: '302-2345-6789-01',
-      },
-      {
-        role: '신부 어머니',
-        holder: '김혜선',
-        bank: '신한은행',
-        number: '110-345-678901',
       },
     ],
   },
