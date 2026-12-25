@@ -30,6 +30,7 @@ export interface WeddingData {
   meta: {
     title: string;
     description: string;
+    shareUrl: string;
     ogImage: string;
     kakaoJsKey: string; // 카카오 개발자 콘솔 JavaScript 키 (미설정 시 Web Share / URL 복사로 대체)
   };
@@ -81,6 +82,7 @@ export const WEDDING_DATA: WeddingData = {
   meta: {
     title: '박병수 ♥ 강보현 결혼식에 초대합니다',
     description: '2027년 6월 5일 토요일 오전 11시 · 파티오벨라',
+    shareUrl: 'https://bysu-park.github.io/wedding-invitation/',
     ogImage: '',
     kakaoJsKey: '',
   },
@@ -156,8 +158,8 @@ export const WEDDING_DATA: WeddingData = {
       {
         role: '신랑',
         holder: '박병수',
-        bank: '국민은행',
-        number: '110-123-456789',
+        bank: '새마을금고',
+        number: '9003-2478-33664',
         kakaoPayUrl: 'https://qr.kakaopay.com/',
       },
     ],

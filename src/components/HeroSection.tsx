@@ -1,7 +1,13 @@
+import { Copy } from 'lucide-react';
 import { WEDDING_DATA } from '../data/wedding';
+import { copyToClipboard } from '../utils/clipboard';
 import { formatFullDateKorean, formatShortDate } from '../utils/date';
 
-export function HeroSection() {
+interface HeroSectionProps {
+  onToast: (message: string) => void;
+}
+
+export function HeroSection({ onToast }: HeroSectionProps) {
   const { hero, date, groom, bride, venue } = WEDDING_DATA;
   const shortDate = formatShortDate(date.month, date.day);
   const fullDate = formatFullDateKorean(
@@ -11,6 +17,12 @@ export function HeroSection() {
     date.hour,
     date.minute,
   );
+  const venueLabel = [venue.name, venue.hall].filter(Boolean).join(' ');
+
+  const handleCopyAddress = async () => {
+    const ok = await copyToClipboard(venue.address);
+    onToast(ok ? '주소가 복사되었습니다' : '주소 복사에 실패했습니다');
+  };
 
   return (
     <section className="hero" id="cover">
@@ -43,9 +55,16 @@ export function HeroSection() {
           {bride.fullName}
         </p>
         <p className="hero-datetime">{fullDate}</p>
-        <p className="hero-venue">
-          {venue.name} {venue.hall}
-        </p>
+        <p className="hero-venue">{venueLabel}</p>
+        <button
+          type="button"
+          className="hero-address-btn"
+          onClick={handleCopyAddress}
+          aria-label="예식장 주소 복사하기"
+        >
+          <span>{venue.address}</span>
+          <Copy size={12} className="hero-address-icon" />
+        </button>
       </div>
     </section>
   );

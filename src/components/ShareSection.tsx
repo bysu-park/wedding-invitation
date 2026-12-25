@@ -8,15 +8,17 @@ interface ShareSectionProps {
 
 export function ShareSection({ onToast }: ShareSectionProps) {
   const { meta, groom, bride } = WEDDING_DATA;
+  const shareUrl = meta.shareUrl || window.location.href;
 
   const handleCopyUrl = async () => {
-    const ok = await copyToClipboard(window.location.href);
+    const ok = await copyToClipboard(shareUrl);
     onToast(ok ? '청첩장 링크가 복사되었습니다' : '링크 복사에 실패했습니다');
   };
 
   const handleKakaoShare = async () => {
-    const currentUrl = window.location.href;
-    const absoluteImageUrl = new URL(meta.ogImage, currentUrl).href;
+    const absoluteImageUrl = meta.ogImage
+      ? new URL(meta.ogImage, shareUrl).href
+      : '';
 
     if (meta.kakaoJsKey && window.Kakao) {
       try {
@@ -30,16 +32,16 @@ export function ShareSection({ onToast }: ShareSectionProps) {
             description: meta.description,
             imageUrl: absoluteImageUrl,
             link: {
-              mobileWebUrl: currentUrl,
-              webUrl: currentUrl,
+              mobileWebUrl: shareUrl,
+              webUrl: shareUrl,
             },
           },
           buttons: [
             {
               title: '청첩장 보기',
               link: {
-                mobileWebUrl: currentUrl,
-                webUrl: currentUrl,
+                mobileWebUrl: shareUrl,
+                webUrl: shareUrl,
               },
             },
           ],
@@ -55,7 +57,7 @@ export function ShareSection({ onToast }: ShareSectionProps) {
         await navigator.share({
           title: meta.title,
           text: meta.description,
-          url: currentUrl,
+          url: shareUrl,
         });
         return;
       } catch {
