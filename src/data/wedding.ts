@@ -79,7 +79,7 @@ export interface WeddingData {
  */
 export const WEDDING_DATA: WeddingData = {
   meta: {
-    title: '김지헌 ♥ 김서영 결혼식에 초대합니다',
+    title: '박병수 ♥ 강보현 결혼식에 초대합니다',
     description: '2026년 6월 6일 토요일 오후 5시 · 더베뉴지서울 2층 베뉴지홀',
     ogImage: '',
     kakaoJsKey: '',
@@ -99,8 +99,8 @@ export const WEDDING_DATA: WeddingData = {
   },
 
   groom: {
-    fullName: '김지헌',
-    firstName: '지헌',
+    fullName: '박병수',
+    firstName: '병수',
     relation: '차남',
     phone: '010-0000-0001',
     father: { name: '김관범', isDeceased: false, phone: '010-0000-0002' },
@@ -108,8 +108,8 @@ export const WEDDING_DATA: WeddingData = {
   },
 
   bride: {
-    fullName: '김서영',
-    firstName: '서영',
+    fullName: '강보현',
+    firstName: '보현',
     relation: '장녀',
     phone: '010-0000-0004',
     father: { name: '김성회', isDeceased: false, phone: '010-0000-0005' },
@@ -159,7 +159,7 @@ export const WEDDING_DATA: WeddingData = {
     groom: [
       {
         role: '신랑',
-        holder: '김지헌',
+        holder: '박병수',
         bank: '국민은행',
         number: '110-123-456789',
         kakaoPayUrl: 'https://qr.kakaopay.com/',
@@ -180,7 +180,7 @@ export const WEDDING_DATA: WeddingData = {
     bride: [
       {
         role: '신부',
-        holder: '김서영',
+        holder: '강보현',
         bank: '농협은행',
         number: '356-1234-5678-90',
         kakaoPayUrl: 'https://qr.kakaopay.com/',
