@@ -9,10 +9,8 @@ import { GallerySection } from './components/GallerySection';
 import { AccountSection } from './components/AccountSection';
 import { ShareSection } from './components/ShareSection';
 import { BgmPlayer } from './components/BgmPlayer';
-import { ContactModal } from './components/ContactModal';
 
 export default function App() {
-  const [contactOpen, setContactOpen] = useState(false);
   const [toastMsg, setToastMsg] = useState('');
   const [toastVisible, setToastVisible] = useState(false);
   const toastTimerRef = useRef<number | null>(null);
@@ -28,30 +26,23 @@ export default function App() {
     }, 2000);
   }, []);
 
-  // 상단에서 3초 간격으로 은은한 컨페티 연출 (탭 비활성화 시 자동 일시정지)
+  // 첫 진입 시 은은한 컨페티 연출 (흩날리는 꽃잎 효과 없이 깔끔한 컨페티만 사용)
   useEffect(() => {
     if (!WEDDING_DATA.confetti.enabled) return;
 
-    const fireBurst = () => {
-      if (document.hidden) return;
+    const timer = window.setTimeout(() => {
       confetti({
-        particleCount: 38,
+        particleCount: 45,
         spread: 68,
         startVelocity: 28,
-        origin: { x: 0.5, y: 0.18 },
+        origin: { y: 0.25 },
         colors: ['#a8836a', '#e6c9b3', '#8a3324', '#f3e5d8', '#d4a373'],
         ticks: 160,
         disableForReducedMotion: true,
       });
-    };
+    }, 350);
 
-    const initialTimer = window.setTimeout(fireBurst, 350);
-    const intervalId = window.setInterval(fireBurst, 3000);
-
-    return () => {
-      window.clearTimeout(initialTimer);
-      window.clearInterval(intervalId);
-    };
+    return () => window.clearTimeout(timer);
   }, []);
 
   return (
@@ -60,7 +51,7 @@ export default function App() {
 
       <main>
         <HeroSection onToast={showToast} />
-        <InvitationSection onOpenContact={() => setContactOpen(true)} />
+        <InvitationSection />
         <CalendarSection />
         <LocationSection onToast={showToast} />
         <GallerySection />
@@ -68,8 +59,6 @@ export default function App() {
       </main>
 
       <ShareSection onToast={showToast} />
-
-      <ContactModal open={contactOpen} onClose={() => setContactOpen(false)} />
 
       <div
         className={`toast ${toastVisible ? 'show' : ''}`}

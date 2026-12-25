@@ -1,10 +1,5 @@
-import { Phone } from 'lucide-react';
 import { ParentInfo, WEDDING_DATA } from '../data/wedding';
 import { FadeSection } from './FadeSection';
-
-interface InvitationSectionProps {
-  onOpenContact: () => void;
-}
 
 function renderParentName(parent: ParentInfo) {
   return (
@@ -15,7 +10,7 @@ function renderParentName(parent: ParentInfo) {
   );
 }
 
-export function InvitationSection({ onOpenContact }: InvitationSectionProps) {
+export function InvitationSection() {
   const { greeting, groom, bride } = WEDDING_DATA;
 
   return (
@@ -47,15 +42,6 @@ export function InvitationSection({ onOpenContact }: InvitationSectionProps) {
           <span className="child-name">{bride.firstName}</span>
         </div>
       </div>
-
-      <button
-        type="button"
-        className="contact-trigger-btn"
-        onClick={onOpenContact}
-      >
-        <Phone size={15} />
-        혼주 및 신랑·신부에게 연락하기
-      </button>
     </FadeSection>
   );
 }
